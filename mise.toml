@@ -1,0 +1,66 @@
+[settings]
+experimental = true
+
+[tools]
+node = "24"
+pnpm = "latest"
+
+[deps.pnpm]
+auto = true
+
+# Fresh worktrees have no node_modules, which also leaves the lefthook git hooks without a binary.
+[hooks]
+enter = "test -d node_modules || pnpm install --frozen-lockfile"
+
+[env]
+_.path = ["{{ config_root }}/node_modules/.bin"]
+NEXT_TELEMETRY_DISABLED = "1"
+
+# Value for checks that run with NODE_ENV=production (typegen, build); shared by local runs and CI.
+[vars]
+production_site_url = "https://sundae.church"
+
+[tasks.dev]
+run = "next dev"
+
+[tasks.build]
+description = "Export the static site into out/"
+env = { NEXT_PUBLIC_SITE_URL = "{{vars.production_site_url}}" }
+run = "next build"
+
+[tasks.preview]
+description = "Serve the exported site the way a static host would"
+depends = ["build"]
+run = "npx --yes serve out --listen 3000"
+
+[tasks.clean]
+run = "rimraf .next out"
+
+[tasks.typegen]
+description = "Generate Next.js route types needed by type-aware linting"
+env = { NEXT_PUBLIC_SITE_URL = "{{vars.production_site_url}}" }
+run = "next typegen"
+
+[tasks.lint]
+depends = ["typegen"]
+run = "ultracite check --type-aware --type-check"
+
+[tasks."lint:fix"]
+depends = ["typegen"]
+run = "ultracite fix --type-aware --type-check"
+
+[tasks."check:types"]
+run = "tsc -p tsconfig.json --pretty"
+
+[tasks."check:deps"]
+run = "knip"
+
+[tasks."check:i18n"]
+description = "Check every catalogue against the sources that use it"
+run = "i18n-check -l src/locales -s en -u src -f next-intl"
+
+[tasks.test]
+run = "vitest run"
+
+[tasks.commit]
+run = "commit"

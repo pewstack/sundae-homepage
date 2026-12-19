@@ -1,0 +1,29 @@
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss';
+
+/* The First Light tokens, shared with every Sundae surface. See DESIGN.md in the product repository. */
+@import '@sundae/design-system/theme.css';
+
+/* The design system is installed as a package, where automatic source detection
+   does not reach, so its utility classes have to be registered explicitly */
+@source '../../node_modules/@sundae/design-system/src';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Every band on the page shares one measure, matching the public site header. */
+  .page-container {
+    @apply mx-auto w-full max-w-[1080px] px-[clamp(16px,3.8vw,40px)];
+  }
+
+  /* App tiles mix 10% of the app accent with white, as the workspace switcher does. */
+  .accent-tile {
+    background: color-mix(in oklab, var(--app-accent) 10%, var(--color-canvas));
+    color: var(--app-accent);
+  }
+}

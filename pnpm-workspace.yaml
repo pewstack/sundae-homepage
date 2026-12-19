@@ -1,0 +1,20 @@
+# The design system is consumed straight from the Sundae repository rather than
+# copied here, so the homepage always renders First Light exactly as the product
+# does. Two settings are needed to make that work:
+#
+# - `@sundae/design-system` declares `@sundae/libs` as `workspace:*`, which only
+#   resolves inside the Sundae monorepo. The override points it at the same
+#   repository, so the pair installs together.
+# - Both are git dependencies of a git dependency, which pnpm blocks by default.
+#
+# `pnpm-lock.yaml` pins both to a commit, so installs stay reproducible.
+blockExoticSubdeps: false
+
+overrides:
+  '@sundae/libs': github:pewstack/sundae#path:/src/libs
+
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  lefthook: true
+  protobufjs: true

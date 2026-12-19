@@ -1,0 +1,21 @@
+# Validate commit messages
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+# Validate content before committing
+pre-commit:
+  jobs:
+    - name: ultracite
+      run: mise run lint:fix
+      glob:
+        - '**/*.js'
+        - '**/*.ts'
+        - '**/*.tsx'
+        - '**/*.json'
+        - '**/*.css'
+      stage_fixed: true
+    - name: knip
+      run: mise run check:deps
+      glob: '*'

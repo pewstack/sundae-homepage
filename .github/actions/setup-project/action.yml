@@ -1,0 +1,30 @@
+name: Setup project and dependencies
+description: Install mise-managed tools (Node.js, pnpm) and project dependencies
+
+runs:
+  using: composite
+  steps:
+    - name: Install mise and project tools
+      uses: jdx/mise-action@v5
+      with:
+        github_token: ${{ github.token }}
+
+    - name: Get pnpm store directory
+      id: pnpm-store
+      shell: bash
+      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+    # Caches the content-addressable pnpm store rather than node_modules: the store is
+    # append-only and safe for parallel jobs to share, while node_modules is a build
+    # output whose symlinks race when several jobs save the same key at once.
+    - name: Restore pnpm store
+      uses: actions/cache@v5
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: |
+          pnpm-store-
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
