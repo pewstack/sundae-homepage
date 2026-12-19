@@ -3,6 +3,7 @@ import { ArrowRight, Blocks, Scale, Server } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { siteLinks } from '@/libs/Site';
+import { getAssetPath } from '@/utils/Helpers';
 
 export function HeroSection() {
   const t = useTranslations('HomePage');
@@ -50,7 +51,7 @@ export function HeroSection() {
 
         <div className="overflow-hidden rounded-xl bg-workspace p-[clamp(12px,2vw,24px)] shadow-raised">
           <Image
-            src="/brand/first-light/hillside.svg"
+            src={getAssetPath('/brand/first-light/hillside.svg')}
             alt={t('hero_illustration_label')}
             width={256}
             height={148}

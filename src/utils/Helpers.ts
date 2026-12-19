@@ -10,6 +10,19 @@ export function getBaseUrl() {
 }
 
 /**
+ * Prefixes a root-relative path with the configured base path.
+ *
+ * Next only rewrites paths that go through its own routing (`next/link`, generated
+ * pages); hand-written strings such as `next/image` sources and metadata icons need
+ * this to resolve once the export is mounted under a path instead of the domain root.
+ * @param path The root-relative path, starting with a slash.
+ * @returns The path, prefixed with the base path when one is configured.
+ */
+export function getAssetPath(path: string) {
+  return `${Env.NEXT_PUBLIC_BASE_PATH ?? ''}${path}`;
+}
+
+/**
  * Builds the site-relative path of the page in one locale.
  *
  * Every locale is prefixed and every path ends in a slash, because a static
@@ -18,7 +31,7 @@ export function getBaseUrl() {
  * @returns The path, starting and ending with a slash.
  */
 export function getLocalePath(locale: string) {
-  return `/${locale}/`;
+  return getAssetPath(`/${locale}/`);
 }
 
 /**

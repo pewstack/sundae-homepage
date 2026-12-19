@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getBaseUrl } from '@/utils/Helpers';
+import { getAssetPath, getBaseUrl } from '@/utils/Helpers';
 
 // A static export writes this file at build time rather than serving it per request.
 export const dynamic = 'force-static';
@@ -10,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: `${getBaseUrl()}/sitemap.xml`,
+    sitemap: `${getBaseUrl()}${getAssetPath('/sitemap.xml')}`,
   };
 }

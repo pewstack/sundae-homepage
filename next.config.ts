@@ -9,6 +9,9 @@ const baseConfig: NextConfig = {
   output: 'export',
   // Static hosts resolve `/en` to `/en/index.html` only when the path ends in a slash.
   trailingSlash: true,
+  // Unset at the domain root (the production custom domain); set to `/sundae-homepage`
+  // when the export is mounted under a GitHub Pages project path instead.
+  ...(process.env.NEXT_PUBLIC_BASE_PATH && { basePath: process.env.NEXT_PUBLIC_BASE_PATH }),
   images: {
     // There is no image optimizer behind a static export.
     unoptimized: true,

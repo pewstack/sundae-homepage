@@ -39,6 +39,8 @@ jobs:
         env:
           # The custom domain the site is served from. Set it under Settings → Variables.
           NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          # Pages serves this repo under a project path rather than a domain root.
+          NEXT_PUBLIC_BASE_PATH: /sundae-homepage
 
       - name: Upload the export
         uses: actions/upload-pages-artifact@v4
