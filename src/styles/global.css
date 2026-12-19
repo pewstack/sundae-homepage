@@ -9,6 +9,9 @@
    does not reach, so its utility classes have to be registered explicitly */
 @source '../../node_modules/@sundae/design-system/src';
 
+/* Documentation quotes class names, so keep it out of source detection */
+@source not '../../**/*.md';
+
 @layer base {
   html {
     scroll-behavior: smooth;
