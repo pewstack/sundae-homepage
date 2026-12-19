@@ -1,6 +1,7 @@
 import './src/libs/Env';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { routing } from './src/libs/I18nRouting';
 
 const baseConfig: NextConfig = {
   // The homepage is a single marketing page with no server at runtime: `next build`
@@ -21,6 +22,15 @@ const baseConfig: NextConfig = {
   },
   // Don't let the Next.js CLI auto-write agent instructions into AGENTS.md on every `next dev`/`next build`.
   agentRules: false,
+  // On a static host `public/index.html` answers `/`, but `next dev` matches the
+  // router first and nothing owns the root, so point it at the default locale.
+  // Only while developing: an export drops redirects and warns about them.
+  ...(process.env.NODE_ENV === 'development' && {
+    // oxlint-disable-next-line require-await -- Next.js only accepts a promise here
+    redirects: async () => [
+      { source: '/', destination: `/${routing.defaultLocale}`, permanent: false },
+    ],
+  }),
   experimental: {
     // Clean up unused compilation work from memory and disk caches.
     turbopackGc: true,
