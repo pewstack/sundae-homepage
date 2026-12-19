@@ -7,19 +7,19 @@ import { siteLinks } from '@/libs/Site';
 
 // The accent palette is the only thing First Light varies per app. See DESIGN.md.
 const appAccents = [
-  { id: 'organization', className: 'bg-app-organization' },
-  { id: 'songs', className: 'bg-app-songs' },
-  { id: 'services', className: 'bg-app-services' },
-  { id: 'people', className: 'bg-app-people' },
-  { id: 'calendar', className: 'bg-app-calendar' },
-  { id: 'checkins', className: 'bg-app-checkins' },
+  { id: 'organization', className: '[--app-accent:var(--color-app-organization)]' },
+  { id: 'songs', className: '[--app-accent:var(--color-app-songs)]' },
+  { id: 'services', className: '[--app-accent:var(--color-app-services)]' },
+  { id: 'people', className: '[--app-accent:var(--color-app-people)]' },
+  { id: 'calendar', className: '[--app-accent:var(--color-app-calendar)]' },
+  { id: 'checkins', className: '[--app-accent:var(--color-app-checkins)]' },
 ];
 
 function AccentRow(props: { className?: string }) {
   return (
     <ul aria-hidden="true" className={cn('flex flex-wrap gap-2', props.className)}>
       {appAccents.map((accent) => (
-        <li key={accent.id} className={cn('size-7 rounded-full', accent.className)} />
+        <li key={accent.id} className={cn('accent-dot size-7 rounded-full', accent.className)} />
       ))}
     </ul>
   );
@@ -73,7 +73,7 @@ export function DesignSection() {
           </a>
         </dl>
 
-        <div className="overflow-hidden rounded-xl border border-border shadow-raised">
+        <div className="self-start overflow-hidden rounded-xl border border-border shadow-raised">
           <div className="bg-canvas p-6">
             <p className="text-micro-uppercase text-steel uppercase">
               {t('design_palette_day_label')}

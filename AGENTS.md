@@ -41,7 +41,7 @@ Conventional Commits: `type: summary` without scope. The summary should be a sho
 All env vars validated in `src/libs/Env.ts`; never read `process.env` directly. Only `NEXT_PUBLIC_SITE_URL` exists, and it is required in production.
 
 ## Styling
-Tailwind v4 utility classes and the semantic utilities from the theme. Responsive. No unnecessary classes. Two local component classes exist in `src/styles/global.css`, `.page-container` and `.accent-tile`; add a third only when a pattern repeats.
+Tailwind v4 utility classes and the semantic utilities from the theme. Responsive. No unnecessary classes. A handful of local component classes live in `src/styles/global.css`; add one only when a pattern repeats, and set an app accent by putting the accent variable on the container, as in `[--app-accent:var(--color-app-songs)]`, rather than passing a colour through props.
 
 ## React
 - Everything is a Server Component. Do not add `'use client'`: it would ship JavaScript for a page that needs none.

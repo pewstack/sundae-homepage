@@ -58,8 +58,10 @@ export function SiteFooter() {
         ))}
       </div>
 
-      <div className="page-container border-t border-border py-5 text-caption text-steel">
-        {t('copyright', { year: currentYear })}
+      <div className="border-t border-border">
+        <div className="page-container py-5 text-caption text-steel">
+          {t('copyright', { year: currentYear })}
+        </div>
       </div>
     </footer>
   );

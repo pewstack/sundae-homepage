@@ -66,10 +66,10 @@ export function AppsSection() {
                 <span className="accent-tile inline-flex size-10 items-center justify-center rounded-lg">
                   <app.icon className="size-5" aria-hidden="true" />
                 </span>
-                <CardTitle className="mt-1 text-heading-3">{app.name}</CardTitle>
-                <Badge variant="outline" className="mt-1">
-                  {app.badge}
-                </Badge>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <CardTitle className="text-heading-3">{app.name}</CardTitle>
+                  <Badge variant="outline">{app.badge}</Badge>
+                </div>
               </CardHeader>
               <CardDescription>{app.body}</CardDescription>
             </Card>

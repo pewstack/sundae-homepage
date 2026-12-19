@@ -26,4 +26,13 @@
     background: color-mix(in oklab, var(--app-accent) 10%, var(--color-canvas));
     color: var(--app-accent);
   }
+
+  .accent-dot {
+    background: var(--app-accent);
+  }
+
+  /* On stage the same accents are mixed with the light text colour. See DESIGN.md. */
+  [data-theme='stage'] .accent-dot {
+    background: color-mix(in oklab, var(--app-accent) 32%, var(--color-on-dark));
+  }
 }
