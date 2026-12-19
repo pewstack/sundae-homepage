@@ -3,7 +3,7 @@ import { getLocaleAlternates, getLocalePath, getLocaleUrl } from './Helpers';
 
 describe(getLocalePath, () => {
   it('prefixes the locale and keeps a trailing slash', () => {
-    expect(getLocalePath('fr')).toBe('/fr/');
+    expect(getLocalePath('sv')).toBe('/sv/');
   });
 });
 
@@ -17,7 +17,7 @@ describe(getLocaleAlternates, () => {
   it('lists one url per configured locale', () => {
     expect(getLocaleAlternates()).toStrictEqual({
       en: 'http://localhost:3000/en/',
-      fr: 'http://localhost:3000/fr/',
+      sv: 'http://localhost:3000/sv/',
     });
   });
 });

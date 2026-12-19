@@ -24,7 +24,7 @@ jobs:
         run: mise run build
 
       - name: Check the export
-        run: test -f out/en/index.html && test -f out/fr/index.html && test -f out/index.html
+        run: test -f out/en/index.html && test -f out/sv/index.html && test -f out/index.html
 
   check:
     name: Check

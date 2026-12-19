@@ -8,8 +8,8 @@ import { defineRouting } from 'next-intl/routing';
 const localePrefix: LocalePrefixMode = 'always';
 
 export const routing = defineRouting({
-  // Mirrors the locales the Sundae product ships
-  locales: ['en', 'fr'],
+  // The homepage is written for the communities Sundae is piloted with
+  locales: ['en', 'sv'],
   localePrefix,
   defaultLocale: 'en',
 });

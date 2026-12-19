@@ -51,7 +51,7 @@ Tailwind v4 utility classes and the semantic utilities from the theme. Responsiv
 
 ## i18n (next-intl)
 - Never hard-code user-visible strings. The page namespace is `HomePage`; the chrome uses `SiteHeader`, `SiteFooter` and `LocaleSwitcher`.
-- `en` and `fr` both ship. A key added to one catalogue is added to both, and `mise run test` fails if they diverge.
+- `en` and `sv` both ship. A key added to one catalogue is added to both, and `mise run test` fails if they diverge.
 - Call `t('literal_key')` so `mise run check:i18n` can see it. Where a list needs translated entries, build the array with literal calls inside the component rather than deriving keys from data.
 - Context-specific keys (`hero_title`, `app_songs_body`). Sentence case.
 

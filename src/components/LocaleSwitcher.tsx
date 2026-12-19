@@ -9,7 +9,7 @@ export function LocaleSwitcher() {
   // Each locale is named in its own language, so the labels are not translated per catalogue.
   const locales = [
     { locale: 'en', name: t('en') },
-    { locale: 'fr', name: t('fr') },
+    { locale: 'sv', name: t('sv') },
   ] as const;
 
   return (

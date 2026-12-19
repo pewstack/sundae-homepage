@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import en from './en.json';
-import fr from './fr.json';
 import { loadMessages } from './index';
+import sv from './sv.json';
 
 type Catalogue = Record<string, Record<string, string>>;
 
@@ -13,11 +13,11 @@ function listKeys(catalogue: Catalogue) {
 
 describe('locales', () => {
   it('covers the same keys in every locale', () => {
-    expect(listKeys(fr)).toStrictEqual(listKeys(en));
+    expect(listKeys(sv)).toStrictEqual(listKeys(en));
   });
 
   it('leaves no message empty', () => {
-    const empty = Object.entries<Catalogue>({ en, fr }).flatMap(([locale, catalogue]) =>
+    const empty = Object.entries<Catalogue>({ en, sv }).flatMap(([locale, catalogue]) =>
       listKeys(catalogue)
         .filter((key) => {
           const [namespace, message] = key.split('.');
@@ -33,7 +33,7 @@ describe('locales', () => {
 
 describe(loadMessages, () => {
   it('returns the catalogue of a bundled locale', async () => {
-    await expect(loadMessages('fr')).resolves.toStrictEqual(fr);
+    await expect(loadMessages('sv')).resolves.toStrictEqual(sv);
   });
 
   it('rejects a locale with no catalogue', async () => {

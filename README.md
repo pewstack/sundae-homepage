@@ -7,7 +7,7 @@
 
 The public homepage for [Sundae](https://github.com/pewstack/sundae), an open source alternative to Planning Center built for churches.
 
-It is a single page in English and French, exported as static HTML by Next.js and served by any static host. It renders the product's own [First Light](https://pewstack.github.io/sundae/design-system/) design system, installed straight from the Sundae repository rather than copied here, so the homepage and the product never drift apart.
+It is a single page in English and Swedish, exported as static HTML by Next.js and served by any static host. It renders the product's own [First Light](https://pewstack.github.io/sundae/design-system/) design system, installed straight from the Sundae repository rather than copied here, so the homepage and the product never drift apart.
 
 ## Running it
 
@@ -17,7 +17,7 @@ mise run build    # writes out/
 mise run preview  # serves out/ the way a static host would
 ```
 
-The site has no server at runtime. `mise run build` writes a complete `out/` directory: `out/en/`, `out/fr/`, `sitemap.xml`, `robots.txt` and an `index.html` at the root that sends each visitor to their locale.
+The site has no server at runtime. `mise run build` writes a complete `out/` directory: `out/en/`, `out/sv/`, `sitemap.xml`, `robots.txt` and an `index.html` at the root that sends each visitor to their locale.
 
 ### Checks
 

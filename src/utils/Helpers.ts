@@ -13,7 +13,7 @@ export function getBaseUrl() {
  * Builds the site-relative path of the page in one locale.
  *
  * Every locale is prefixed and every path ends in a slash, because a static
- * host resolves `/fr/` to `/fr/index.html` and has no proxy to rewrite the rest.
+ * host resolves `/sv/` to `/sv/index.html` and has no proxy to rewrite the rest.
  * @param locale The locale the path belongs to.
  * @returns The path, starting and ending with a slash.
  */

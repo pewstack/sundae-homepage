@@ -16,8 +16,8 @@ export const loadMessages = async (locale: string): Promise<Messages> => {
 
       return messages;
     }
-    case 'fr': {
-      const { default: messages } = await import('./fr.json');
+    case 'sv': {
+      const { default: messages } = await import('./sv.json');
 
       return messages;
     }
