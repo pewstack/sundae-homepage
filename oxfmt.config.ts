@@ -5,6 +5,9 @@ export default defineConfig({
   extends: [ultracite],
   singleQuote: true,
   ignorePatterns: ['*.md'],
+  // Pinned so a developer's own .editorconfig cannot indent files differently from CI.
+  tabWidth: 2,
+  useTabs: false,
   sortImports: {
     ignoreCase: true,
     newlinesBetween: false,
@@ -12,7 +15,6 @@ export default defineConfig({
   },
   insertFinalNewline: true,
   sortPackageJson: false,
-  overrides: [{ files: ['**/*.json', '**/*.jsonc'], options: { tabWidth: 2 } }],
   sortTailwindcss: {
     stylesheet: 'src/styles/global.css',
   },
